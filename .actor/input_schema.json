@@ -1,0 +1,97 @@
+{
+  "title": "US FDIC Bank Financial Intelligence Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "dataMode": {
+      "title": "Data Mode",
+      "type": "string",
+      "description": "Extract active/historical US FDIC-insured bank directory and financial metrics, or official FDIC Bank Failures records.",
+      "editor": "select",
+      "default": "institutions",
+      "enum": ["institutions", "failures"],
+      "enumTitles": [
+        "FDIC-Insured Banks & Financials (Institutions)",
+        "FDIC Bank Failures Tracker (Failures)"
+      ]
+    },
+    "searchTerm": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Optional search keyword matching bank name, city, or holding company (e.g., Chase, First National, Community Bank, Silicon Valley).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "state": {
+      "title": "US State Code (Optional, 2-Letter)",
+      "type": "string",
+      "description": "Optional two-letter US state abbreviation (e.g., CA, NY, TX, FL, IL, OH).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "activeOnly": {
+      "title": "Active Institutions Only (Institutions Mode)",
+      "type": "boolean",
+      "description": "When enabled, return only currently open and FDIC-insured banks. Disable to include closed or merged banks.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "bankClass": {
+      "title": "Bank Charter Class (Institutions Mode)",
+      "type": "string",
+      "description": "Filter by FDIC institution charter class.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "N", "SM", "NM", "SB", "SL"],
+      "enumTitles": [
+        "All Charter Classes",
+        "National Commercial Bank (N)",
+        "State Charter, Fed Member (SM)",
+        "State Charter, Non-Fed Member (NM)",
+        "Federal / State Savings Bank (SB)",
+        "Savings Association (SL)"
+      ]
+    },
+    "minAssetsMillions": {
+      "title": "Minimum Total Assets in Millions USD (Institutions Mode)",
+      "type": "number",
+      "description": "Filter out institutions with total assets below this threshold in millions of USD (e.g., 1000 for $1B+, 0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "certNumbers": {
+      "title": "Direct FDIC Certificate Numbers (Optional)",
+      "type": "array",
+      "description": "Optional list of exact numeric FDIC CERT IDs (e.g., 628, 3511, 3510) to look up directly.",
+      "editor": "stringList",
+      "default": []
+    },
+    "sortBy": {
+      "title": "Sort By",
+      "type": "string",
+      "description": "Field used to rank extracted bank records (Failures mode automatically sorts by newest failure date unless Assets is chosen).",
+      "editor": "select",
+      "default": "ASSET",
+      "enum": ["ASSET", "DEP", "NETINC", "ROA", "ROE", "OFFDOM", "ESTYMD"],
+      "enumTitles": [
+        "Total Assets (Highest First)",
+        "Total Deposits (Highest First)",
+        "Net Income YTD (Highest First)",
+        "Return on Assets ROA % (Highest First)",
+        "Return on Equity ROE % (Highest First)",
+        "Domestic Branch Count (Highest First)",
+        "Date Established (Newest First)"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Records to Extract",
+      "type": "integer",
+      "description": "Maximum number of FDIC bank or failure records to output.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

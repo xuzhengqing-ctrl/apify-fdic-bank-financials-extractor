@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US FDIC Bank Financial Intelligence Extractor Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "FDIC Bank Intelligence Records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

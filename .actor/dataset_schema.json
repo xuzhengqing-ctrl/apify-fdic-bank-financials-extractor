@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "title": "FDIC Bank Intelligence Records",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "dataType",
+          "certNumber",
+          "bankName",
+          "city",
+          "state",
+          "bankClassCode",
+          "regulator",
+          "totalAssetsUsd",
+          "totalDepositsUsd",
+          "netIncomeUsd",
+          "roaPct",
+          "domesticBranches",
+          "websiteUrl",
+          "fdicProfileUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

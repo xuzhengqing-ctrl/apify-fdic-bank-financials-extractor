@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-fdic-bank-financials-extractor",
+  "title": "US FDIC Bank Financial Intelligence Extractor",
+  "description": "Extract US FDIC-insured bank profiles, financial metrics (assets, deposits, equity, net income, ROA, ROE), branch counts, websites, regulators, holding companies, and bank failure records without proxies.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
